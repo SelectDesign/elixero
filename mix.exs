@@ -18,7 +18,7 @@ defmodule EliXero.Mixfile do
       # Matches flow, version 4+ has breaking changes
       {:poison, "~> 3.0"},
       # Matches flow
-      {:ecto, "~> 3.7.2"},
+      {:ecto, "~> 3.15.0"},
       {:sobelow, "~> 0.17", only: [:dev, :test], runtime: false, warn_if_outdated: true}
     ]
   end
