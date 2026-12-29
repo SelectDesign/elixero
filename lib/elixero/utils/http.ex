@@ -101,7 +101,7 @@ defmodule EliXero.Utils.Http do
   defp handle_json_response(response) do
     resp = %{"http_status_code" => response.status_code}
 
-    {_, parsed} = Poison.Parser.parse(response.body)
+    {_, parsed} = Poison.Parser.parse!(response.body, %{})
     Map.merge(resp, parsed)
   end
 

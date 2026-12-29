@@ -15,8 +15,10 @@ defmodule EliXero.Mixfile do
       {:httpoison, "~> 2.0"},
       {:ex_doc, "0.40.4", only: :dev, runtime: false},
       {:earmark_parser, "~> 1.4.46", only: :dev, runtime: false},
-      # Matches flow, version 4+ has breaking changes
-      {:poison, "~> 3.0"},
+      # poison 5 and 6.0 have a dependency on decimal 2.0 which poison 4 does not have and ecto 3.15+ requires decimal 3.0.
+      # If we want to continue to use poison, we will need to wait for an upgrade that includes decimal 3.0
+      # Or swap poison with jason or something else.
+      {:poison, "~> 4.0"},
       # Matches flow
       {:ecto, "~> 3.15.0"},
       {:sobelow, "~> 0.17", only: [:dev, :test], runtime: false, warn_if_outdated: true}
